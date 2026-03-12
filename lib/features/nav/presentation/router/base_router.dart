@@ -1,11 +1,12 @@
 import 'package:agency_banking/features/auth/presentation/screens/login.dart';
 import 'package:agency_banking/features/home/presentation/screen/home_screen.dart';
-import 'package:agency_banking/features/home/presentation/screen/transfer_screen.dart';
 import 'package:agency_banking/features/nav/presentation/error/errors.dart';
 import 'package:agency_banking/features/nav/presentation/routes/routes.dart';
 import 'package:agency_banking/features/nav/presentation/screen/bottom_nav.dart';
 import 'package:agency_banking/features/nav/presentation/screen/tab.dart';
 import 'package:agency_banking/features/splash/splash.dart';
+import 'package:agency_banking/features/transfer/presentation/screen/success_screen.dart';
+import 'package:agency_banking/features/transfer/transfer.dart';
 import 'package:agency_banking/functional_util/extensions/extensions.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -100,6 +101,14 @@ GoRouter getBaseRouter() {
                 builder: (context, state) {
                   return const TransferScreen();
                 },
+                routes: [
+                  GoRoute(
+                    path: AppRoutes.success.routeSplitter(),
+                    builder: (context, state) {
+                      return const SuccessScreen();
+                    },
+                  ),
+                ],
               ),
             ],
           ),

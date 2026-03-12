@@ -20,8 +20,6 @@ class HttpManager {
     _dio1.options.baseUrl = baseUrl;
     _dio1.options.connectTimeout = 30000.milliseconds;
     _dio1.options.receiveTimeout = 30000.milliseconds;
-    //dio cache options
-    //
     _dio1.interceptors.add(
       AuthAndRefreshTokenInterceptor(cache: cache, baseUrl: baseUrl),
     );

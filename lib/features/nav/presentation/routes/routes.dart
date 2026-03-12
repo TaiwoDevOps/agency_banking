@@ -17,5 +17,5 @@ class AppRoutes {
   //home tab routes
   static const String home = '/tab/home';
   static const String transaction = '$home/transaction';
-  static const String success = 'success';
+  static const String success = '$transaction/success';
 }

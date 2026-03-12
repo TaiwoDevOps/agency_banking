@@ -1,7 +1,8 @@
-import 'package:agency_banking/core/mixins/form_mixin.dart';
+import 'package:agency_banking/core/core.dart';
 import 'package:agency_banking/features/home/home.dart';
 import 'package:agency_banking/features/nav/presentation/routes/routes.dart';
-import 'package:agency_banking/functional_util/extensions/extensions.dart';
+import 'package:agency_banking/features/transfer/presentation/vm/transfer_vm.dart';
+import 'package:agency_banking/features/transfer/transfer.dart';
 import 'package:agency_banking/functional_util/functional_utils.dart';
 import 'package:agency_banking/ui_widgets/bottom_sheet.dart';
 import 'package:agency_banking/ui_widgets/ui_widgets.dart';
@@ -112,8 +113,21 @@ class _TransferScreenState extends State<TransferScreen> with FormMixin {
                                     child: AppButton(
                                       textTitle: 'Send',
                                       action: () {
-                                        BottomSheetHelper.close(context);
-                                        context.push(AppRoutes.home);
+                                        if (AppConfig.baseUrl.isEmpty) {
+                                          final vm = context
+                                              .read<TransactionVm>();
+                                          vm.requestP = TransferDto.empty()
+                                              .copyWith(
+                                                accountNumber: selectedAccount
+                                                    .accountNumber,
+                                                amount: double.tryParse(
+                                                  _controller.text,
+                                                ),
+                                                account: selectedAccount,
+                                              );
+                                          context.push(AppRoutes.success);
+                                          BottomSheetHelper.close(context);
+                                        }
                                       },
                                     ),
                                   ),

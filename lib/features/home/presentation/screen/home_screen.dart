@@ -1,6 +1,7 @@
 import 'package:agency_banking/core/core.dart';
 import 'package:agency_banking/features/home/home.dart';
 import 'package:agency_banking/features/nav/presentation/routes/routes.dart';
+import 'package:agency_banking/features/transfer/transfer.dart';
 import 'package:agency_banking/functional_util/functional_utils.dart';
 import 'package:agency_banking/ui_widgets/ui_widgets.dart';
 import 'package:flutter/material.dart';
@@ -172,7 +173,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                           height: (1 - collapsed) * 120,
                           child: Opacity(
                             opacity: (1 - collapsed).clamp(0.0, 1.0),
-                            child: _buildHeader(),
+                            child: SingleChildScrollView(
+                              physics: const NeverScrollableScrollPhysics(),
+                              child: _buildHeader(),
+                            ),
                           ),
                         );
                       },
@@ -395,10 +399,14 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   }
 
   Widget _buildIdleHint({Key? key}) {
+    final recent = context.watch<TransactionVm>().recentTransfers;
+    final hasRecent = recent.isNotEmpty;
+
     return Padding(
       key: key,
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
@@ -414,31 +422,32 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             ],
           ),
           const SizedBox(height: 12),
-          ...List.generate(
-            3,
-            (i) => Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: _buildQuickTip(i),
-            ),
-          ),
+          if (hasRecent)
+            ...recent.map(
+              (dto) => Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: _buildRecentTile(dto),
+              ),
+            )
+          else
+            _buildRecentEmptyState(),
         ],
       ),
     );
   }
 
-  Widget _buildQuickTip(int index) {
-    final tips = [
-      ('0123456789', 'Jane Doe', Icons.person_outline_rounded),
-      ('0456789123', 'Kwame Boateng', Icons.person_outline_rounded),
-      ('0789123456', 'Efua Darko', Icons.person_outline_rounded),
-    ];
-    final tip = tips[index];
+  Widget _buildRecentTile(TransferDto dto) {
+    final displayName = dto.account.name.isNotEmpty
+        ? dto.account.name
+        : dto.accountNumber;
 
     return GestureDetector(
       onTap: () {
-        _controller.text = tip.$1;
-        _controller.selection = TextSelection.collapsed(offset: tip.$1.length);
-        _onSearchChanged(tip.$1);
+        _controller.text = dto.accountNumber;
+        _controller.selection = TextSelection.collapsed(
+          offset: dto.accountNumber.length,
+        );
+        _onSearchChanged(dto.accountNumber);
       },
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -449,11 +458,15 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         ),
         child: Row(
           children: [
-            Icon(tip.$3, size: 18.sp, color: AppColors.white),
+            Icon(
+              Icons.person_outline_rounded,
+              size: 18.sp,
+              color: AppColors.white,
+            ),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
-                tip.$2,
+                displayName,
                 style: context.textTheme.bodyMedium!.copyWith(
                   fontSize: 14.sp,
                   color: AppColors.white,
@@ -462,7 +475,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               ),
             ),
             Text(
-              tip.$1,
+              dto.accountNumber,
               style: context.textTheme.bodyMedium!.copyWith(
                 fontSize: 14.sp,
                 color: AppColors.white,
@@ -471,6 +484,36 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildRecentEmptyState() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12),
+        color: Colors.black.withValues(alpha: .2),
+        border: Border.all(color: Colors.white.withValues(alpha: .08)),
+      ),
+      child: Column(
+        children: [
+          Icon(
+            Icons.history_rounded,
+            size: 28.sp,
+            color: AppColors.white.withValues(alpha: .35),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Recent will appear here',
+            style: context.textTheme.bodyMedium!.copyWith(
+              fontSize: 13.sp,
+              color: AppColors.white.withValues(alpha: .45),
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -502,7 +545,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               onTap: () {
                 HapticFeedback.selectionClick();
                 context.read<HomeVm>().selectedAccount = e.value;
-                _focusNode.unfocus();
+                _collapse();
                 context.push(AppRoutes.transaction);
               },
             ),
