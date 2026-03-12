@@ -213,11 +213,10 @@ class Validators {
       }
 
       if (minAmount != null && amount < minAmount) {
-        return error ?? "Min Amount: ${Money().formatValue(minAmount.toInt())}";
+        return error ?? "Min Amount: ${minAmount.toInt()}";
       }
       if (maxAmount != null && amount > maxAmount) {
-        return error ??
-            "Amount can't be above ${Money().formatValue(maxAmount.toInt())}";
+        return error ?? "Amount can't be above ${maxAmount.toInt()}";
       }
       return null;
     };

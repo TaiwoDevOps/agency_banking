@@ -7,9 +7,6 @@ class AppRoutes {
 
   //auth screen
   static const login = '/login';
-  static const pickUserType = '/login/pick-user-type';
-  static const updatePassword = '/login/update-password';
-  static const resetEmailSent = '/login/reset-email-sent';
 
   // tab routes
   static String tab(AppTab tab) {
@@ -20,5 +17,5 @@ class AppRoutes {
   //home tab routes
   static const String home = '/tab/home';
   static const String transaction = '$home/transaction';
-  static const String success = '$transaction/success';
+  static const String success = 'success';
 }

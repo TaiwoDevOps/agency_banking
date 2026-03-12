@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-enum ApiStatus { idle, loading, success, error }
+enum ApiStatus { idle, loading, success, noResults, error }
 
 @immutable
 class ApiResult<T> {
@@ -36,6 +36,7 @@ class ApiResult<T> {
     required R Function(String? message) loading,
     required R Function(T data) success,
     required R Function(String message) error,
+    required R Function(String message) noResult,
   }) {
     switch (status) {
       case ApiStatus.idle:
@@ -44,6 +45,8 @@ class ApiResult<T> {
         return loading(message);
       case ApiStatus.success:
         return success(data as T);
+      case ApiStatus.noResults:
+        return noResult(message);
       case ApiStatus.error:
         return error(message);
     }

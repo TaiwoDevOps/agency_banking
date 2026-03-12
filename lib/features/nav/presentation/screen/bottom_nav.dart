@@ -104,7 +104,9 @@ class BottomAppBarState extends State<BottomAppBar> {
     final items = widget.items.map((tabItem) {
       return _buildTabItem(
         item: tabItem,
-        onPressed: () => widget.onTabSelected(tabItem.tab),
+        onPressed: widget.selectedTab == tabItem.tab
+            ? null
+            : () => widget.onTabSelected(tabItem.tab),
       );
     }).toList();
 

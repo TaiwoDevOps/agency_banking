@@ -1,6 +1,9 @@
 import 'package:agency_banking/core/core.dart';
 import 'package:agency_banking/core/managers/http_mgr.dart';
 import 'package:agency_banking/core/managers/network_mgr.dart';
+import 'package:agency_banking/di/ds_di.dart';
+import 'package:agency_banking/di/repo_di.dart';
+import 'package:agency_banking/di/use_case_di.dart';
 import 'package:agency_banking/di/vm_di.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -15,6 +18,9 @@ Future<void> initServiceLocator(
 }) async {
   //storage
   _registerStorage();
+  dsDi(sl);
+  repoDi(sl);
+  useCases(sl);
   registerVM(sl);
   // register others
   await _registerOthers(flavor, enableLogging);

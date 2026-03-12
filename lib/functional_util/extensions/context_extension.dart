@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:agency_banking/functional_util/functional_utils.dart';
 
 extension ContextExtension on BuildContext {
   double getHeight([double factor = 1]) {
@@ -16,22 +15,6 @@ extension ContextExtension on BuildContext {
   double get width => getWidth();
 
   TextTheme get textTheme => Theme.of(this).textTheme;
-
-  /// Returns the current wallet of the user.
-  // DashboardWalletDto wallet() {
-  //   if (read<DashboardVm>().dashWallets.isNotEmpty) {
-  //     return read<DashboardVm>().dashWallets.first;
-  //   } else {
-  //     return DashboardWalletDto.empty();
-  //   }
-  // }
-
-  /// Returns the current wallet of the user.
-  // AuthUserResponseObj user() => read<DashboardVm>().authUser;
-
-  CurrencyModel currency() => ngn;
-
-  Money money() => Money(currency());
 }
 
 extension WidgetExtension on Widget {

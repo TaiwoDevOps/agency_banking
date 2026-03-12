@@ -1,4 +1,3 @@
-import 'package:intl/intl.dart';
 import 'package:agency_banking/functional_util/functional_utils.dart';
 
 String getValueAfterThirdDash(String input, int index) {
@@ -87,29 +86,6 @@ extension StringExtension on String {
     return substring(0, endsAt).toUpperCase();
   }
 
-  String toReadableDateString({
-    bool withTime = false,
-    bool relativeToNow = false,
-  }) {
-    try {
-      final date = DateFormat(
-        // isStampDuty ? "yyyy-MM-dd HH:mm:ss" : "EEE MMM dd yyyy HH:mm:ss",
-        'EEE MMM dd yyyy HH:mm:ss',
-      ).parse(this, true).toLocal();
-      if (relativeToNow) {
-        return _dateRelativeToNow(date);
-      }
-      final dateFormat = DateFormat('d, MMM yyyy');
-      if (withTime) {
-        return dateFormat.add_jm().format(date);
-      } else {
-        return dateFormat.format(date);
-      }
-    } catch (_) {
-      return '';
-    }
-  }
-
   String getInitials({int defaultLength = 2}) {
     try {
       if (isEmpty) return '';
@@ -158,39 +134,4 @@ extension StringExtension on String {
   bool isSvg() => endsWith('.svg');
   bool isPng() => endsWith('.png');
   bool isBankOption() => endsWith('accounts');
-
-  String _dateRelativeToNow(DateTime date) {
-    final thisInstant = DateTime.now();
-    final diff = thisInstant.difference(date);
-
-    if ((diff.inDays / 365).floor() >= 2) {
-      return '${(diff.inDays / 365).floor()} years ago';
-    } else if ((diff.inDays / 365).floor() >= 1) {
-      return 'Last year';
-    } else if ((diff.inDays / 30).floor() >= 2) {
-      return '${(diff.inDays / 30).floor()} months ago';
-    } else if ((diff.inDays / 30).floor() >= 1) {
-      return 'Last month';
-    } else if ((diff.inDays / 7).floor() >= 2) {
-      return '${(diff.inDays / 7).floor()} weeks ago';
-    } else if ((diff.inDays / 7).floor() >= 1) {
-      return 'Last week';
-    } else if (diff.inDays >= 2) {
-      return '${diff.inDays} days ago';
-    } else if (diff.inDays >= 1) {
-      return 'Yesterday';
-    } else if (diff.inHours >= 2) {
-      return '${diff.inHours} hours ago';
-    } else if (diff.inHours >= 1) {
-      return '1 hour ago';
-    } else if (diff.inMinutes >= 2) {
-      return '${diff.inMinutes} minutes ago';
-    } else if (diff.inMinutes >= 1) {
-      return '1 minute ago';
-    } else if (diff.inSeconds >= 3) {
-      return '${diff.inSeconds} seconds ago';
-    } else {
-      return 'Just now';
-    }
-  }
 }

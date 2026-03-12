@@ -28,6 +28,16 @@ class AppColors {
   static const white = Color(0xFFFFFFFF);
   static Color borderColor = const Color(0xFFD9D9D9);
 
+  static const resultColors = [
+    Color(0xFF6C63FF),
+    Color(0xFF00C896),
+    Color(0xFFFF6B6B),
+    Color(0xFFFFB347),
+    Color(0xFF4FC3F7),
+    Color(0xFFAB47BC),
+    Color(0xFF26A69A),
+  ];
+
   // a dynamic color method that takes a hex string and returns a Color object
   static Color colorFromHex(String hexColor) {
     try {
