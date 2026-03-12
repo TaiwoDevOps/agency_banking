@@ -1,0 +1,174 @@
+
+
+# =============================================
+# Flutter & Dart Specific
+# =============================================
+
+# Dart/Pub
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+# CRITICAL: Do not ignore pubspec.lock for apps. Only ignore for packages.
+# pubspec.lock 
+
+# Build directories
+build/
+.android/
+.ios/
+
+# Flutter generated files
+.flutter-plugins
+.flutter-plugins-dependencies
+.flutter-plugins-dependencies.json
+.plugin_symlinks/
+# Note: In some setups, you might want to commit generated_plugin_registrant.dart
+# but standard practice is often to ignore it if purely auto-generated.
+# lib/generated_plugin_registrant.dart 
+
+# =============================================
+# iOS Specific
+# =============================================
+
+# Xcode
+**/ios/**/*.mode1v3
+**/ios/**/*.mode2v3
+**/ios/**/*.moved-aside
+**/ios/**/*.pbxuser
+**/ios/**/*.perspectivev3
+**/ios/**/*sync/
+**/ios/**/.sconsign.dblite
+**/ios/**/.tags*
+**/ios/**/.vagrant/
+**/ios/**/DerivedData/
+**/ios/**/Icon?
+**/ios/**/Pods/
+**/ios/**/.symlinks/
+**/ios/**/profile
+**/ios/**/xcuserdata
+**/ios/.generated/
+**/ios/Flutter/.last_build_id
+**/ios/Flutter/App.framework
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/app.flx
+**/ios/Flutter/app.zip
+**/ios/Flutter/flutter_assets/
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/ServiceDefinitions.json
+**/ios/Runner/GeneratedPluginRegistrant.*
+
+# CRITICAL: Do not ignore Podfile.lock. It ensures consistent native deps.
+# **/ios/Podfile.lock
+
+# CocoaPods
+**/ios/Flutter/ephemeral/
+
+# iOS Secrets (Firebase/Google)
+ios/Runner/GoogleService-Info.plist
+
+# =============================================
+# Android Specific
+# =============================================
+
+# Android Build & Gradle
+**/android/.gradle
+**/android/captures/
+**/android/**/GeneratedPluginRegistrant.java
+**/android/app/src/main/java/io/flutter/plugins/
+**/android/app/src/main/kotlin/io/flutter/plugins/
+android/.kotlin/
+
+# Android Secrets & Signing
+**/android/local.properties
+**/android/key.properties
+**/*.keystore
+**/*.jks
+**/android/app/google-services.json
+
+# Specific Secret discovered in your previous file
+**/android/africhange-be700-9f5e4053c09e.json
+
+# Eclipse preferences (local; shouldn't be committed)
+**/android/.settings/org.eclipse.buildship.core.prefs
+
+# =============================================
+# Development & IDE
+# =============================================
+
+# IntelliJ / Android Studio
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# VS Code
+.vscode/
+
+# FVM (Flutter Version Management)
+.fvm/
+# .fvmrc is usually committed to enforce version consistency
+
+# =============================================
+# Environment & Configuration
+# =============================================
+
+# 1. Ignore all Env files
+.env
+.env.*
+!.env.example
+*.env
+
+# 2. Ignore all JSON files by default (Protects API keys/Secrets)
+*.json
+
+# 3. EXCEPTION: Explicitly Allow MoEngage Configs
+# These files are safe to commit (they only contain App ID, not secrets)
+!android/app/src/**/assets/MoEngageConfiguration.json
+!ios/Runner/Config/**/MoEngage-Info.plist
+
+# 4. EXCEPTION: Allow VS Code Configs
+!.vscode/*.json
+
+# 5. EXCEPTION: Allow Google Services (if you want to track them, otherwise keep ignored)
+!android/app/google-services.json 
+!ios/Runner/GoogleService-Info.plist
+
+# =============================================
+# Miscellaneous
+# =============================================
+
+# Mac OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+ehthumbs.db
+
+# Logs & Temp
+*.log
+*.pyc
+*.swp
+*.swo
+*.tmp
+*.temp
+
+# Obfuscation symbols (Keep these if you upload them manually, ignore if CI handles it)
+app.*.symbols
+app.*.map.json
+
+# =============================================
+# Project Specific
+# =============================================
+
+# Test data & dumps
+dump/
+github-recovery-codes.txt
+checkDuplicates.sh
+
+linux/flutter/ephemeral/
