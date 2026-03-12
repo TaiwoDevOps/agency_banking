@@ -23,10 +23,6 @@ class AppSetups {
 
     // set default device orientation
     await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-    runZonedGuarded(() {
-      WidgetsFlutterBinding.ensureInitialized();
-
-      runApp(const ProductApp());
-    }, (error, trace) {});
+    runApp(const ProductApp());
   }
 }

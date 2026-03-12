@@ -1,3 +1,4 @@
+import 'package:agency_banking/features/auth/presentation/screens/login.dart';
 import 'package:agency_banking/features/nav/presentation/error/errors.dart';
 import 'package:agency_banking/features/nav/presentation/routes/routes.dart';
 import 'package:agency_banking/features/nav/presentation/screen/bottom_nav.dart';
@@ -48,7 +49,7 @@ GoRouter getBaseRouter() {
       GoRoute(
         path: AppRoutes.login,
         builder: (context, state) {
-          return const SizedBox();
+          return const LoginScreen();
         },
       ),
       ShellRoute(

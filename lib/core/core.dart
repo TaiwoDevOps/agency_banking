@@ -9,5 +9,6 @@ export 'app_widget.dart';
 export 'core_app_utils/app_setups.dart';
 export 'core_app_utils/token_interceptor.dart';
 export 'core_app_utils/core_local_config.dart';
+export 'core_app_utils/api_results.dart';
 export 'core_app_utils/jwt.dart';
 export 'error/error_handler.dart';
