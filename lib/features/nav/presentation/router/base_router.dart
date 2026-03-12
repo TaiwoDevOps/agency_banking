@@ -1,3 +1,5 @@
+import 'package:agency_banking/core/data/auth_user_vm.dart';
+import 'package:agency_banking/di/base_di_impl.dart';
 import 'package:agency_banking/features/auth/presentation/screens/login.dart';
 import 'package:agency_banking/features/home/presentation/screen/home_screen.dart';
 import 'package:agency_banking/features/nav/presentation/error/errors.dart';
@@ -37,6 +39,7 @@ GoRouter getBaseRouter() {
     initialLocation: AppRoutes.root,
     navigatorKey: rootNavigatorKey,
     debugLogDiagnostics: kDebugMode,
+    refreshListenable: sl<AuthUserVM>(),
     routes: [
       GoRoute(
         path: AppRoutes.root,

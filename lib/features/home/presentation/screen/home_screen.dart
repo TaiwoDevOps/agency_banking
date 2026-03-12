@@ -212,7 +212,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Agent Portal',
+                          'Agent Portal - (${context.currentUser.agentName})',
                           style: context.textTheme.bodyMedium!.copyWith(
                             fontSize: 16.sp,
                           ),

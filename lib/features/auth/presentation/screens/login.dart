@@ -1,13 +1,17 @@
 import 'package:agency_banking/core/core_app_utils/core_local_config.dart';
+import 'package:agency_banking/core/data/auth_user_vm.dart';
 import 'package:agency_banking/core/mixins/form_mixin.dart';
+import 'package:agency_banking/di/base_di_impl.dart';
 import 'package:agency_banking/features/auth/data/model/user_dto.dart';
 import 'package:agency_banking/features/auth/presentation/vm/auth_vm.dart';
+import 'package:agency_banking/features/nav/presentation/routes/routes.dart';
 import 'package:agency_banking/functional_util/extensions/context_extension.dart';
 import 'package:agency_banking/functional_util/extensions/string.dart';
 import 'package:agency_banking/functional_util/validators.dart';
 import 'package:agency_banking/ui_widgets/ui_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:provider/provider.dart';
 
@@ -33,12 +37,6 @@ class _LoginScreenState extends State<LoginScreen> with FormMixin {
   }
 
   @override
-  void initState() {
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {});
-    super.initState();
-  }
-
-  @override
   void dispose() {
     agentID.dispose();
     password.dispose();
@@ -48,6 +46,7 @@ class _LoginScreenState extends State<LoginScreen> with FormMixin {
   @override
   Widget build(BuildContext context) {
     vm = context.watch<AuthVm>();
+    final user = context.currentUser;
     return Scaffold(
       appBar: CustomAppBar(
         title: 'Login',
@@ -57,7 +56,6 @@ class _LoginScreenState extends State<LoginScreen> with FormMixin {
           fontWeight: FontWeight.w600,
         ),
         showLeading: false,
-        onLeadingPressed: () {},
       ),
       bottomNavigationBar: Padding(
         padding: const EdgeInsets.symmetric(
@@ -72,7 +70,17 @@ class _LoginScreenState extends State<LoginScreen> with FormMixin {
               deActivate: agentID.text.isEmpty || password.text.isEmpty,
               action: () {
                 validate(() async {
-                  await vm.login(context);
+                  if (AppConfig.baseUrl.isNotEmpty) {
+                    await vm.login(context, requestDto);
+                  } else {
+                    sl<AuthUserVM>().setUser(
+                      UserModel.empty().copyWith(
+                        agentName: requestDto.agentId,
+                        token: 'invalid_token',
+                      ),
+                    );
+                    context.go(AppRoutes.home);
+                  }
                 });
               },
             ),
@@ -100,11 +108,13 @@ class _LoginScreenState extends State<LoginScreen> with FormMixin {
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
                           Text(
-                            'Welcome',
+                            'Welcome ${user.isEmpty ? '' : 'Back \nAgent ${user.agentName.capInitial()}.'}',
                             style: context.textTheme.headlineLarge!.copyWith(
                               color: AppColors.black,
+                              height: 1,
                             ),
                           ),
+                          16.verticalSpace,
                           Text(
                             'Securely continue with your Agent ID and password.',
                             style: context.textTheme.bodySmall!.copyWith(
@@ -113,7 +123,7 @@ class _LoginScreenState extends State<LoginScreen> with FormMixin {
                               fontWeight: FontWeight.w400,
                             ),
                           ),
-                          const YBox(Insets.dim_16),
+                          32.verticalSpace,
                           AppTextFormField(
                             labelText: 'Enter Agent ID',
                             hintText: 'Enter your Agent ID ',
@@ -123,7 +133,7 @@ class _LoginScreenState extends State<LoginScreen> with FormMixin {
                             onChanged: (input) {
                               if (input.isNotEmpty) {
                                 requestDto = requestDto.copyWith(
-                                  agentId: input,
+                                  agentId: input.trim(),
                                 );
                                 setState(() {});
                               }
@@ -144,7 +154,7 @@ class _LoginScreenState extends State<LoginScreen> with FormMixin {
                             onChanged: (input) {
                               if (input.isNotEmpty) {
                                 requestDto = requestDto.copyWith(
-                                  password: input,
+                                  password: input.trim(),
                                 );
                                 setState(() {});
                               }

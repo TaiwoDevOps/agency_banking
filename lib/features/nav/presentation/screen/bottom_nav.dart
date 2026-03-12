@@ -21,8 +21,7 @@ class BottomNavigationContainer extends StatefulWidget {
   }
 }
 
-class _BottomNavigationContainerState extends State<BottomNavigationContainer>
-    with ChangeNotifier {
+class _BottomNavigationContainerState extends State<BottomNavigationContainer> {
   late bool _hideNav;
 
   @override
@@ -43,7 +42,11 @@ class _BottomNavigationContainerState extends State<BottomNavigationContainer>
             backgroundColor: AppColors.white,
             selectedTab: widget.selectedTab,
             height: 80,
-            onTabSelected: (tab) async {
+            onTabSelected: (tab) {
+              if (tab == AppTab.logout) {
+                context.push(AppRoutes.login);
+                return;
+              }
               context.push(AppRoutes.tab(tab));
             },
             items: [
@@ -52,6 +55,12 @@ class _BottomNavigationContainerState extends State<BottomNavigationContainer>
                 activeIcon: Icon(Icons.home_outlined),
                 title: 'Home',
                 tab: AppTab.home,
+              ),
+              BottomAppBarItem(
+                icon: Icon(Icons.logout),
+                activeIcon: Icon(Icons.logout),
+                title: 'Logout',
+                tab: AppTab.logout,
               ),
             ],
           );
@@ -105,7 +114,7 @@ class BottomAppBarState extends State<BottomAppBar> {
       return _buildTabItem(
         item: tabItem,
         onPressed: widget.selectedTab == tabItem.tab
-            ? null
+            ? () {}
             : () => widget.onTabSelected(tabItem.tab),
       );
     }).toList();

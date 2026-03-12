@@ -5,31 +5,17 @@ import 'package:equatable/equatable.dart';
 class UserDto extends Equatable {
   final String password;
   final String agentId;
-  final String agentName;
 
-  const UserDto({
-    required this.password,
-    required this.agentId,
-    required this.agentName,
-  });
-
-  factory UserDto.fromJson(Map<String, dynamic> json) {
-    return UserDto(
-      password: json['password'] as String? ?? '',
-      agentId: json['agentId'] as String? ?? '',
-      agentName: json['agentName'] as String? ?? '',
-    );
-  }
+  const UserDto({required this.password, required this.agentId});
 
   factory UserDto.empty() {
-    return UserDto(password: '', agentId: '', agentName: '');
+    return UserDto(password: '', agentId: '');
   }
 
-  UserDto copyWith({String? password, String? agentId, String? agentName}) {
+  UserDto copyWith({String? password, String? agentId}) {
     return UserDto(
       password: password ?? this.password,
       agentId: agentId ?? this.agentId,
-      agentName: agentName ?? this.agentName,
     );
   }
 
@@ -37,8 +23,43 @@ class UserDto extends Equatable {
     return {'password': password, 'agentId': agentId};
   }
 
-  String toJsonLogin() => json.encode(toMapLogin());
+  @override
+  List<Object> get props => [password, agentId];
+}
+
+class UserModel extends Equatable {
+  final String agentName;
+  final String token;
+  const UserModel({required this.agentName, required this.token});
+
+  factory UserModel.fromJson(String source) =>
+      UserModel.fromMap(json.decode(source));
+  factory UserModel.fromMap(Map<String, dynamic> json) {
+    return UserModel(
+      token: json['token'] as String? ?? '',
+      agentName: json['agentName'] as String? ?? '',
+    );
+  }
+
+  factory UserModel.empty() {
+    return UserModel(token: '', agentName: '');
+  }
+
+  UserModel copyWith({String? token, String? agentName}) {
+    return UserModel(
+      token: token ?? this.token,
+      agentName: agentName ?? this.agentName,
+    );
+  }
+
+  bool get isEmpty => this == UserDto.empty() || agentName.isEmpty;
+
+  String toJson() => json.encode(toMap());
+
+  Map<String, dynamic> toMap() {
+    return {'agentName': agentName, 'token': token};
+  }
 
   @override
-  List<Object> get props => [password, agentId, agentName];
+  List<Object> get props => [token, agentName];
 }
